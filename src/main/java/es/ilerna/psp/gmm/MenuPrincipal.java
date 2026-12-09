@@ -1,5 +1,6 @@
 package es.ilerna.psp.gmm;
 
+import es.ilerna.psp.gmm.comunicacion.GestorComunicacionIO;
 import es.ilerna.psp.gmm.entorno.MonitorEntorno;
 import es.ilerna.psp.gmm.procesos.ControlCicloVida;
 import es.ilerna.psp.gmm.procesos.EjecutorMultiplataforma;
@@ -33,8 +34,10 @@ public class MenuPrincipal {
         modulos[0] = () -> new MonitorEntorno().informeSistema();
         modulos[1] = () -> new EjecutorMultiplataforma().iniciarMenu();
         modulos[2] = () -> new ControlCicloVida().iniciarMenu();
+        modulos[3] = () -> new GestorComunicacionIO().iniciarMenu();
         modulos[7] = HistorialProcesos::mostrarHistorial;
     }
+
     public void iniciarPrograma() {
         int opcion;
 
