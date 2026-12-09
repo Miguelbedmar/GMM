@@ -9,7 +9,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
  * Registro centralizado en memoria de todas las ejecuciones de subprocesos.
  * Compartido entre el Ejecutor, el Control de Ciclo de Vida (M03) y la consulta del menú principal (Opción 8).
  */
-public final class HistorialProcesos {
+public class HistorialProcesos {
 
     private static final DateTimeFormatter FORMATO_HORA = DateTimeFormatter.ofPattern("HH:mm:ss");
     private static final List<ResultadoProceso> REGISTROS = new CopyOnWriteArrayList<>();
