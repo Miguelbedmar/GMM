@@ -123,7 +123,6 @@ public class EjecutorMultiplataforma {
     }
 
     private List<String> obtenerComandoRedLinux() {
-        // Comprueba si 'ip' está disponible en rutas habituales; si no, usa 'ifconfig' como alternativa
         if (Files.isExecutable(Path.of("/usr/bin/ip")) || Files.isExecutable(Path.of("/sbin/ip"))
                 || Files.isExecutable(Path.of("/bin/ip"))) {
             return List.of("ip", "addr");
@@ -154,8 +153,8 @@ public class EjecutorMultiplataforma {
     }
 
     /**
-     * Componente reutilizable para el resto del programa que lo necesito
-     * ya sea para diagnosticar errores   de arranque o errores de salida .
+     * Componente reutilizable para lanzar subprocesos, capturar flujos,
+     * diagnosticar errores y registrar cada resultado en HistorialProcesos.
      */
     public ResultadoProceso ejecutar(List<String> comando, File directorioTrabajo) {
         ProcessBuilder pb = new ProcessBuilder(comando);
@@ -172,10 +171,11 @@ public class EjecutorMultiplataforma {
                 ? directorioTrabajo.getAbsolutePath()
                 : System.getProperty("user.dir");
 
+        ResultadoProceso resultado;
+
         try {
             Process proceso = pb.start();
             long pid = proceso.pid();
-
 
             CompletableFuture<String> futuroStdout = CompletableFuture.supplyAsync(
                     () -> leerFlujo(proceso.getInputStream(), charsetConsola));
@@ -189,13 +189,13 @@ public class EjecutorMultiplataforma {
             String stderr = futuroStderr.get();
 
             if (exitCode == 0) {
-                return new ResultadoProceso(
+                resultado = new ResultadoProceso(
                         pid, comando, dirTexto, inicio, fin, exitCode,
                         stdout, stderr, ResultadoProceso.Estado.COMPLETADO,
                         "Proceso finalizado correctamente."
                 );
             } else {
-                return new ResultadoProceso(
+                resultado = new ResultadoProceso(
                         pid, comando, dirTexto, inicio, fin, exitCode,
                         stdout, stderr, ResultadoProceso.Estado.ERROR_EJECUCION,
                         "El proceso se inicio correctamente pero finalizo con codigo de error (" + exitCode + ")."
@@ -204,7 +204,7 @@ public class EjecutorMultiplataforma {
 
         } catch (IOException e) {
             LocalDateTime fin = LocalDateTime.now();
-            return new ResultadoProceso(
+            resultado = new ResultadoProceso(
                     -1, comando, dirTexto, inicio, fin, null,
                     "", e.getMessage(), ResultadoProceso.Estado.ERROR_INICIO,
                     "No se pudo iniciar el programa o el comando no esta disponible en el sistema."
@@ -212,19 +212,23 @@ public class EjecutorMultiplataforma {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             LocalDateTime fin = LocalDateTime.now();
-            return new ResultadoProceso(
+            resultado = new ResultadoProceso(
                     -1, comando, dirTexto, inicio, fin, null,
                     "", e.getMessage(), ResultadoProceso.Estado.CANCELADO,
                     "La espera del subproceso fue interrumpida."
             );
         } catch (ExecutionException e) {
             LocalDateTime fin = LocalDateTime.now();
-            return new ResultadoProceso(
+            resultado = new ResultadoProceso(
                     -1, comando, dirTexto, inicio, fin, null,
                     "", e.getMessage(), ResultadoProceso.Estado.ERROR_EJECUCION,
                     "Error al leer los flujos de salida del subproceso."
             );
         }
+
+        // Registra el resultado en el historial global compartido con la Opción 8
+        HistorialProcesos.registrar(resultado);
+        return resultado;
     }
 
     private String leerFlujo(InputStream flujo, Charset charset) {
