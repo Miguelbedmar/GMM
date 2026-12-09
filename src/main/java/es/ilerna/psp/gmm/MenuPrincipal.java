@@ -2,6 +2,9 @@ package es.ilerna.psp.gmm;
 
 import es.ilerna.psp.gmm.util.Consola;
 import es.ilerna.psp.gmm.util.Modulo;
+
+import static es.ilerna.psp.gmm.util.Consola.showMessage;
+
 public class MenuPrincipal {
     private static final String LINEA = "=".repeat(52);
 
@@ -18,10 +21,60 @@ public class MenuPrincipal {
 
     private final Modulo[] modulos = new Modulo[OPCIONES.length];
 
-    public void menuPrincipal (){
+    public void menuPrincipal() {
+        for (int i = 0; i < OPCIONES.length; i++) {
+            final String opciones = OPCIONES[i];
+            modulos[i] = () -> System.out.println("[" + opciones + "] ->modulo pendiente de implementar");
+        }
+    }
+
+    public void iniciarPrograma() {
+        int opcion = 0;
+
+        do {
+            imprimirCabecera();
+            mostrarOpciones();
+            opcion = Consola.leerNumeroEntero("Seleccione una opcion", 0, OPCIONES.length);
+
+            if (opcion != 0) {
+                ejecucionModulo(opcion - 1);
+                Consola.pausa();
+            }
+
+        } while (opcion != 0);
+
+        System.out.print("Vuelva Pronto......");
+    }
+
+    private void ejecucionModulo(int indice) {
+        System.out.println("\n --- " + OPCIONES[indice].toUpperCase() + "---");
+        try {
+            modulos[indice].Ejecutar();
+        } catch (Exception e) {
+            showMessage("Error en el modulo\n");
+
+            System.out.println(e.getMessage());
+        }
+    }
+
+    private void imprimirCabecera() {
+        System.out.println();
+        System.out.println(LINEA);
+        System.out.println("GMM-JAVA | GESTOR MULTIPROCESO");
+        System.out.println(LINEA);
+        System.out.println("Sistema operativo: " + System.getProperty("os.name", "desconocido"));
+        System.out.println("Version de java" + System.getProperty("java.version", "desnonocida"));
+        System.out.println("Procesadores disponibles:" + Runtime.getRuntime().availableProcessors());
+        System.out.println(LINEA);
 
     }
 
+    private void mostrarOpciones() {
+        for (int i = 0; i < OPCIONES.length; i++) {
+            System.out.println("[" + (i + 1) + "]" + OPCIONES[i]);
+        }
+        System.out.println("[0] Salir\n");
+    }
 
 
 }

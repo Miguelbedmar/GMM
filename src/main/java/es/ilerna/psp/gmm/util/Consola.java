@@ -4,10 +4,14 @@ import java.nio.charset.StandardCharsets;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
 
+
+
+
 public final class Consola {
     //Propiedades de la clase
     private static final Scanner sc = new Scanner(System.in, StandardCharsets.UTF_8);
-
+    private static final String ROJO = "\u001B[31m"; // Creamos una constante con el código del color para personalizar los mensajes de error
+    private static final String RESET = "\u001B[0m";
     private Consola() {
 
     }
@@ -39,10 +43,15 @@ public final class Consola {
         }
 
     }
-
+    public static void showMessage(String msg) {
+        System.out.println(ROJO + " " + msg + "  " + RESET + " ");
+    }
     public static void pausa() { // Indicamos al usuario  si dessea salir al menu
         leerInput(" \n Pulse la tecla Entrer si desea volver al menu \n");
     }
+
+
+
 }
 
 
