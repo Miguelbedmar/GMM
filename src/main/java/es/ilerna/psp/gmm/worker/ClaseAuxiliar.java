@@ -1,4 +1,58 @@
 package es.ilerna.psp.gmm.worker;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
+import static es.ilerna.psp.gmm.util.Consola.showMessage;
+
 public class ClaseAuxiliar {
+    private static final DateTimeFormatter FORMATO_HORA = DateTimeFormatter.ofPattern("HH:mm:ss");
+
+    static void main(String[] args) {
+        lanzadorSubProcesos(args);
+    }
+
+
+    private static int parsearCodigoSalida(String valor) {
+        try {
+            return Integer.parseInt(valor);
+        } catch (NumberFormatException e) {
+            showMessage("Aviso codigo de salida invalido'" + valor + "',se usara 1");
+            return 1;
+        }
+    }
+
+
+    private static void lanzadorSubProcesos(String[] args) {
+        long pid = ProcessHandle.current().pid();
+
+        String horaActual = LocalDateTime.now().format(FORMATO_HORA);
+
+        System.out.println("=== EJECUCION SUBPROCESOS === ");
+        System.out.print("Hora de inicio : " + horaActual);
+        System.out.print("PID subproceso :" + pid);
+        System.out.print("Directorio : " + System.getProperty("user.dir"));
+        System.out.print("Argumentos (" + args.length + "):");
+
+        int codigoSalida = 0;
+
+        if (args.length == 0) {
+            showMessage("Ningun argumento recibido");
+        } else {
+            for (int i = 0; i < args.length; i++) {
+                System.out.println("[" + i + "]->" + args[i]);
+
+                if (args[i].startsWith("--exit="))
+                    codigoSalida = parsearCodigoSalida(args[i].substring("--exit=".length()));
+
+            }
+        }
+
+        System.out.println("Finalizando  proceso auxiliar con condigo " + codigoSalida);
+        if (codigoSalida != 0) {
+            System.exit(codigoSalida);
+        }
+
+
+    }
 }
