@@ -5,6 +5,10 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
+/**
+ * Encapsula toda la información resultante de ejecutar un subproceso:
+ * comando, directorio, tiempos, PID, salida estándar, errores y estado final.
+ */
 public class ResultadoProceso {
 
     public enum Estado {

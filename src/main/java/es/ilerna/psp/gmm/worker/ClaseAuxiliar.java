@@ -5,6 +5,11 @@ import java.time.format.DateTimeFormatter;
 
 import static es.ilerna.psp.gmm.util.Consola.showMessage;
 
+/**
+ * Programa Java auxiliar diseñado para ser lanzado como subproceso desde GMM-Java.
+ * Permite verificar el classpath, el directorio de trabajo, la recepción de
+ * argumentos dinámicos y códigos de salida personalizados.
+ */
 public class ClaseAuxiliar {
     private static final DateTimeFormatter FORMATO_HORA = DateTimeFormatter.ofPattern("HH:mm:ss");
 
