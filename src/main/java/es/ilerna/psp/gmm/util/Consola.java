@@ -36,7 +36,7 @@ public final class Consola {
             try {
                 String texto = leerInput(mensaje);
                 int valor = Integer.parseInt(texto);
-                if (valor > min && valor < max) return valor;
+                if (valor >= min && valor <= max) return valor;
             } catch (NumberFormatException e) {
                 System.out.println("ERROR!" + e.getMessage());
             }

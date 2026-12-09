@@ -21,7 +21,7 @@ public class MenuPrincipal {
 
     private final Modulo[] modulos = new Modulo[OPCIONES.length];
 
-    public void menuPrincipal() {
+    public  MenuPrincipal() {
         for (int i = 0; i < OPCIONES.length; i++) {
             final String opciones = OPCIONES[i];
             modulos[i] = () -> System.out.println("[" + opciones + "] ->modulo pendiente de implementar");
@@ -29,12 +29,12 @@ public class MenuPrincipal {
     }
 
     public void iniciarPrograma() {
-        int opcion = 0;
+        int opcion;
 
         do {
             imprimirCabecera();
             mostrarOpciones();
-            opcion = Consola.leerNumeroEntero("Seleccione una opcion", 0, OPCIONES.length);
+            opcion = Consola.leerNumeroEntero("Seleccione una opcion ", 0, OPCIONES.length);
 
             if (opcion != 0) {
                 ejecucionModulo(opcion - 1);
@@ -44,6 +44,7 @@ public class MenuPrincipal {
         } while (opcion != 0);
 
         System.out.print("Vuelva Pronto......");
+
     }
 
     private void ejecucionModulo(int indice) {
@@ -63,8 +64,8 @@ public class MenuPrincipal {
         System.out.println("GMM-JAVA | GESTOR MULTIPROCESO");
         System.out.println(LINEA);
         System.out.println("Sistema operativo: " + System.getProperty("os.name", "desconocido"));
-        System.out.println("Version de java" + System.getProperty("java.version", "desnonocida"));
-        System.out.println("Procesadores disponibles:" + Runtime.getRuntime().availableProcessors());
+        System.out.println("Version de java " + System.getProperty("java.version", "desnonocida"));
+        System.out.println("Procesadores disponibles: " + Runtime.getRuntime().availableProcessors());
         System.out.println(LINEA);
 
     }
