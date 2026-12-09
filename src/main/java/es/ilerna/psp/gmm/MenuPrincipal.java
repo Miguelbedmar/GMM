@@ -10,7 +10,7 @@ public class MenuPrincipal {
     private static final String LINEA = "=".repeat(52);
 
     private static final String[] OPCIONES = {
-            "Informacion del sitema",
+            "Informacion del sistema",
             "Ejecutor multiplataforma de comandos",
             "Control y supervision de procesos",
             "Gestion de entrada/salida y logs",

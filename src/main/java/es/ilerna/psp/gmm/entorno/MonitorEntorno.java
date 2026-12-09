@@ -16,7 +16,7 @@ public class MonitorEntorno {
     }
 
     private void propiedadeSistema() {
-        System.out.println("== SISTEMA OPERATIVO == ");
+        System.out.println("== SISTEMA OPERATIVO ==  ");
         imprimirEtiqueta("Sistema operativo", System.getProperty("os.name"));
         imprimirEtiqueta("Version", System.getProperty("os.version"));
         imprimirEtiqueta("Arquitectura", System.getProperty("os.arch"));
@@ -29,7 +29,7 @@ public class MonitorEntorno {
 
     private void jvm() {
         Runtime rtjvm = Runtime.getRuntime();
-        System.out.print("\n == JVM ==");
+        System.out.print("\n == JVM == \n");
         imprimirEtiqueta("Procesadores disponibles", String.valueOf(rtjvm.availableProcessors()));
         imprimirEtiqueta("Memoria total del heap", aMega((rtjvm.totalMemory())));
         imprimirEtiqueta("Memoria libre del heap", aMega(rtjvm.freeMemory()));
@@ -58,7 +58,7 @@ public class MonitorEntorno {
     private void mostrarPlataforma() {
         System.out.println("\n== PLATAFORMA ==");
         if (esWindows()) {
-            System.out.println("Sistema reconocida : Windows");
+            System.out.println("Plataforma reconocida : Windows");
         } else if (esLinux()) {
             System.out.println("Plataforma reconocida: Linux");
 
