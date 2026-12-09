@@ -1,5 +1,6 @@
 package es.ilerna.psp.gmm;
 
+import es.ilerna.psp.gmm.entorno.MonitorEntorno;
 import es.ilerna.psp.gmm.util.Consola;
 import es.ilerna.psp.gmm.util.Modulo;
 
@@ -21,11 +22,12 @@ public class MenuPrincipal {
 
     private final Modulo[] modulos = new Modulo[OPCIONES.length];
 
-    public  MenuPrincipal() {
+    public MenuPrincipal() {
         for (int i = 0; i < OPCIONES.length; i++) {
             final String opciones = OPCIONES[i];
             modulos[i] = () -> System.out.println("[" + opciones + "] ->modulo pendiente de implementar");
         }
+        modulos[0] = () -> new MonitorEntorno().informeSistema();
     }
 
     public void iniciarPrograma() {
