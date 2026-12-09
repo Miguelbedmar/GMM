@@ -8,7 +8,7 @@ import static es.ilerna.psp.gmm.util.Consola.showMessage;
 public class ClaseAuxiliar {
     private static final DateTimeFormatter FORMATO_HORA = DateTimeFormatter.ofPattern("HH:mm:ss");
 
-    static void main(String[] args) {
+    public static void main(String[] args) {
         lanzadorSubProcesos(args);
     }
 
@@ -29,10 +29,10 @@ public class ClaseAuxiliar {
         String horaActual = LocalDateTime.now().format(FORMATO_HORA);
 
         System.out.println("=== EJECUCION SUBPROCESOS === ");
-        System.out.print("Hora de inicio : " + horaActual);
-        System.out.print("PID subproceso :" + pid);
-        System.out.print("Directorio : " + System.getProperty("user.dir"));
-        System.out.print("Argumentos (" + args.length + "):");
+        System.out.println("Hora de inicio : " + horaActual);
+        System.out.println("PID subproceso :" + pid);
+        System.out.println("Directorio : " + System.getProperty("user.dir"));
+        System.out.println("Argumentos (" + args.length + "):");
 
         int codigoSalida = 0;
 
