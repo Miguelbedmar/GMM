@@ -40,19 +40,31 @@ public class ClaseAuxiliar {
         System.out.println("Argumentos (" + args.length + "):");
 
         int codigoSalida = 0;
-
+        int segundosEspera = 0;
         if (args.length == 0) {
             showMessage("Ningun argumento recibido");
         } else {
             for (int i = 0; i < args.length; i++) {
                 System.out.println("[" + i + "]->" + args[i]);
 
-                if (args[i].startsWith("--exit="))
+                if (args[i].startsWith("--exit=")) {
                     codigoSalida = parsearCodigoSalida(args[i].substring("--exit=".length()));
-
+                } else if (args[i].startsWith("--sleep=")) {
+                    segundosEspera = parsearCodigoSalida(args[i].substring("--sleep".length()));
+                }
             }
         }
-
+        if (segundosEspera > 0) {
+            System.out.println("Simulando tarea pesada durante " + segundosEspera + " segundos...");
+            try {
+                Thread.sleep(segundosEspera * 1000L);
+                System.out.println("Espera completada con exito.");
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                System.err.println("Subproceso interrumpido durante la espera.");
+                System.exit(130);
+            }
+        }
         System.out.println("Finalizando  proceso auxiliar con condigo " + codigoSalida);
         if (codigoSalida != 0) {
             System.exit(codigoSalida);
