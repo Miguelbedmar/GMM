@@ -1,10 +1,13 @@
 package es.ilerna.psp.gmm;
 
+import es.ilerna.psp.gmm.bernstein.AnalizadorBernstein;
 import es.ilerna.psp.gmm.comunicacion.GestorComunicacionIO;
 import es.ilerna.psp.gmm.entorno.MonitorEntorno;
+import es.ilerna.psp.gmm.planificacion.SimuladorPlanificacion;
 import es.ilerna.psp.gmm.procesos.ControlCicloVida;
 import es.ilerna.psp.gmm.procesos.EjecutorMultiplataforma;
 import es.ilerna.psp.gmm.procesos.HistorialProcesos;
+import es.ilerna.psp.gmm.procesos.Lanzador;
 import es.ilerna.psp.gmm.util.Consola;
 import es.ilerna.psp.gmm.util.Modulo;
 
@@ -35,8 +38,10 @@ public class MenuPrincipal {
         modulos[1] = () -> new EjecutorMultiplataforma().iniciarMenu();
         modulos[2] = () -> new ControlCicloVida().iniciarMenu();
         modulos[3] = () -> new GestorComunicacionIO().iniciarMenu();
-        modulos[7] = HistorialProcesos::mostrarHistorial;
-    }
+        modulos[4] = () -> new Lanzador().iniciarMenu();
+        modulos[5] = () -> new AnalizadorBernstein().iniciarMenu();
+        modulos[6] = () -> new SimuladorPlanificacion().iniciarMenu();
+        modulos[7] = () -> HistorialProcesos.mostrarHistorial();    }
 
     public void iniciarPrograma() {
         int opcion;

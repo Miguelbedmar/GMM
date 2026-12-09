@@ -14,7 +14,7 @@ public class HistorialProcesos {
     private static final DateTimeFormatter FORMATO_HORA = DateTimeFormatter.ofPattern("HH:mm:ss");
     private static final List<ResultadoProceso> REGISTROS = new CopyOnWriteArrayList<>();
 
-    private HistorialProcesos() {
+    public HistorialProcesos() {
     }
 
     public static void registrar(ResultadoProceso resultado) {
