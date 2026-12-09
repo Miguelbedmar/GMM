@@ -1,6 +1,7 @@
 package es.ilerna.psp.gmm;
 
 import es.ilerna.psp.gmm.entorno.MonitorEntorno;
+import es.ilerna.psp.gmm.procesos.EjecutorMultiplataforma;
 import es.ilerna.psp.gmm.util.Consola;
 import es.ilerna.psp.gmm.util.Modulo;
 
@@ -28,6 +29,7 @@ public class MenuPrincipal {
             modulos[i] = () -> System.out.println("[" + opciones + "] ->modulo pendiente de implementar");
         }
         modulos[0] = () -> new MonitorEntorno().informeSistema();
+        modulos[1] = () -> new EjecutorMultiplataforma().iniciarMenu();
     }
 
     public void iniciarPrograma() {
