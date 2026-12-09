@@ -1,4 +1,4 @@
-package util;
+package es.ilerna.psp.gmm.util;
 
 import java.nio.charset.StandardCharsets;
 import java.util.NoSuchElementException;
@@ -12,7 +12,7 @@ public final class Consola {
 
     }
 
-
+    /**METODOS AUXILIARES **/
     public static String leerInput(String mensaje) {
 
         System.out.print(mensaje);
@@ -24,7 +24,9 @@ public final class Consola {
             return "";
         }
     }
-
+    /**Pedimos un numero entero y validamos entre un minimo
+     * y un maximo  si supera el maximo repetimos
+     *  el procedimiento hasta que se encuentre dentro de los margenes y sea valido.**/
     public static int leerNumeroEntero(String mensaje, int min, int max) {
         while (true) {
             try {
@@ -38,7 +40,7 @@ public final class Consola {
 
     }
 
-    public static void pausa() {
+    public static void pausa() { // Indicamos al usuario  si dessea salir al menu
         leerInput(" \n Pulse la tecla Entrer si desea volver al menu \n");
     }
 }
